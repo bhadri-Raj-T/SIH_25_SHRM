@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Health Record System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 0;
+        }
+        
+        .hero-section h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-section .lead {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .cta-buttons {
+            margin-top: 2rem;
+        }
+        
+        .btn-hero {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .feature-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .sdg-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .stats-counter {
+            background: white;
+            padding: 60px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .btn-hero {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Digital Health Record Management System</h1>
+                    <p class="lead">For Migrant Workers in Kerala - Aligned with Sustainable Development Goals</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="{{ url_for('login') }}" class="btn btn-light btn-hero">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login to System
+                        </a>
+                        <a href="#features" class="btn btn-outline-light btn-hero">
+                            <i class="fas fa-info-circle me-2"></i>Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="feature-section">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="fw-bold mb-3">System Features</h2>
+                    <p class="text-muted lead">Comprehensive healthcare management solution for migrant workers</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-item text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4>Digital Health Records</h4>
+                        <p>Secure digital storage of medical history, prescriptions, and treatment plans.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-item text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4>Appointment Management</h4>
+                        <p>Easy scheduling and tracking of medical appointments with healthcare providers.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="feature-item text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Data Security</h4>
+                        <p>Advanced security measures to protect sensitive health information.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <div class="card">
+                        <div class="card-body py-5">
+                            <h3 class="mb-4">Ready to Get Started?</h3>
+                            <p class="text-muted mb-4">Choose your role to begin using the system</p>
+                            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                <a href="{{ url_for('login') }}?role=admin" class="btn btn-primary">
+                                    <i class="fas fa-user-shield me-2"></i>Admin Login
+                                </a>
+                                <a href="{{ url_for('register_doctor') }}" class="btn btn-success">
+                                    <i class="fas fa-user-md me-2"></i>Doctor Registration
+                                </a>
+                                <a href="{{ url_for('register_migrant') }}" class="btn btn-info">
+                                    <i class="fas fa-user me-2"></i>Migrant Registration
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SDG Section -->
+    <section class="sdg-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold mb-4">Aligned with UN Sustainable Development Goals</h2>
+                    <p class="lead mb-4">Contributing to better healthcare access for migrant workers in Kerala</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="bg-white rounded-pill px-3 py-2 d-inline-block">
+                                <span class="text-success">
+                                    <i class="fas fa-heart me-2"></i>SDG 3: Good Health
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="bg-white rounded-pill px-3 py-2 d-inline-block">
+                                <span class="text-primary">
+                                    <i class="fas fa-equals me-2"></i>SDG 10: Reduced Inequality
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="bg-white rounded-pill px-3 py-2 d-inline-block">
+                                <span class="text-warning">
+                                    <i class="fas fa-briefcase me-2"></i>SDG 8: Decent Work
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Digital Health Record System</h5>
+                    <p>Providing accessible healthcare solutions for migrant workers in Kerala</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>&copy; 2024 Digital Health Record Management System</p>
+                    <p class="small">Aligned with United Nations Sustainable Development Goals</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

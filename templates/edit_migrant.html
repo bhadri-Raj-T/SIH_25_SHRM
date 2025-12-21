@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Migrant Worker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Edit Migrant Worker</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <h5 class="mb-3 text-primary">Login Information</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username *</label>
+                                <input type="text" class="form-control" id="username" name="username" 
+                                       value="{{ migrant.username }}" required>
+                                <div class="form-text">Username cannot be changed</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="password" class="form-label">New Password</label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="Leave blank to keep current password">
+                                <div class="form-text">Leave blank to keep current password</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="mb-3 text-primary mt-4">Personal Information</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="aadhaarNumber" class="form-label">Aadhaar Number *</label>
+                                <input type="text" class="form-control" id="aadhaarNumber" name="aadhaarNumber" 
+                                       value="{{ migrant.aadhaarNumber }}" pattern="[0-9]{12}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="firstName" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" 
+                                       value="{{ migrant.firstName }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="lastName" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" 
+                                       value="{{ migrant.lastName }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="dateOfBirth" class="form-label">Date of Birth *</label>
+                                <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth" 
+                                       value="{{ migrant.dateOfBirth }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="gender" class="form-label">Gender *</label>
+                                <select class="form-control" id="gender" name="gender" required>
+                                    <option value="Male" {% if migrant.gender == 'Male' %}selected{% endif %}>Male</option>
+                                    <option value="Female" {% if migrant.gender == 'Female' %}selected{% endif %}>Female</option>
+                                    <option value="Other" {% if migrant.gender == 'Other' %}selected{% endif %}>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" 
+                                       value="{{ migrant.phone }}" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" 
+                                       value="{{ migrant.email }}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" name="address" rows="3">{{ migrant.address }}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="sector" class="form-label">Sector</label>
+                                <input type="text" class="form-control" id="sector" name="sector" 
+                                       value="{{ migrant.sector }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="workLocation" class="form-label">Work Location</label>
+                                <input type="text" class="form-control" id="workLocation" name="workLocation" 
+                                       value="{{ migrant.workLocation }}">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="employerName" class="form-label">Employer Name</label>
+                                <input type="text" class="form-control" id="employerName" name="employerName" 
+                                       value="{{ migrant.employerName }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> Username cannot be changed. Leave password blank to keep current password.
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('admin_migrants') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Migrant Worker</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Make username field read-only since it shouldn't be changed
+        const usernameField = document.getElementById('username');
+        usernameField.readOnly = true;
+        usernameField.title = "Username cannot be changed";
+        
+        // Phone number validation
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        // Aadhaar number validation
+        const aadhaarInput = document.getElementById('aadhaarNumber');
+        aadhaarInput.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '').slice(0, 12);
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %}

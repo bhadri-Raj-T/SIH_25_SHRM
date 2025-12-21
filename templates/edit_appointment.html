@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Appointment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Edit Appointment</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="patientId" class="form-label">Patient *</label>
+                                <select class="form-control" id="patientId" name="patientId" required>
+                                    <option value="">Select Patient</option>
+                                    {% for migrant in migrants %}
+                                    <option value="{{ migrant.id }}" {% if migrant.id == appointment.patientId %}selected{% endif %}>
+                                        {{ migrant.firstName }} {{ migrant.lastName }} ({{ migrant.aadhaarNumber }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="doctorId" class="form-label">Doctor *</label>
+                                <select class="form-control" id="doctorId" name="doctorId" required>
+                                    <option value="">Select Doctor</option>
+                                    {% for doctor in doctors %}
+                                    <option value="{{ doctor.id }}" {% if doctor.id == appointment.doctorId %}selected{% endif %}>
+                                        Dr. {{ doctor.firstName }} {{ doctor.lastName }} ({{ doctor.specialization }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="date" class="form-label">Date *</label>
+                                <input type="date" class="form-control" id="date" name="date" 
+                                       value="{{ appointment.date }}" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="timeSlot" class="form-label">Time Slot *</label>
+                                <select class="form-control" id="timeSlot" name="timeSlot" required>
+                                    <option value="09:00 AM" {% if appointment.timeSlot == '09:00 AM' %}selected{% endif %}>09:00 AM</option>
+                                    <option value="10:00 AM" {% if appointment.timeSlot == '10:00 AM' %}selected{% endif %}>10:00 AM</option>
+                                    <option value="11:00 AM" {% if appointment.timeSlot == '11:00 AM' %}selected{% endif %}>11:00 AM</option>
+                                    <option value="12:00 PM" {% if appointment.timeSlot == '12:00 PM' %}selected{% endif %}>12:00 PM</option>
+                                    <option value="02:00 PM" {% if appointment.timeSlot == '02:00 PM' %}selected{% endif %}>02:00 PM</option>
+                                    <option value="03:00 PM" {% if appointment.timeSlot == '03:00 PM' %}selected{% endif %}>03:00 PM</option>
+                                    <option value="04:00 PM" {% if appointment.timeSlot == '04:00 PM' %}selected{% endif %}>04:00 PM</option>
+                                    <option value="05:00 PM" {% if appointment.timeSlot == '05:00 PM' %}selected{% endif %}>05:00 PM</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reason" class="form-label">Reason</label>
+                                <textarea class="form-control" id="reason" name="reason" rows="3">{{ appointment.reason }}</textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="status" class="form-label">Status *</label>
+                                <select class="form-control" id="status" name="status" required>
+                                    <option value="Scheduled" {% if appointment.status == 'Scheduled' %}selected{% endif %}>Scheduled</option>
+                                    <option value="Completed" {% if appointment.status == 'Completed' %}selected{% endif %}>Completed</option>
+                                    <option value="Cancelled" {% if appointment.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('appointments') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

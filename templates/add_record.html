@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Add Medical Record{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Add Medical Record</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="patientId" class="form-label">Patient *</label>
+                                <select class="form-control" id="patientId" name="patientId" required>
+                                    <option value="">Select Patient</option>
+                                    {% for patient in patients %}
+                                    <option value="{{ patient.id }}">{{ patient.firstName }} {{ patient.lastName }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="visitDate" class="form-label">Visit Date *</label>
+                                <input type="date" class="form-control" id="visitDate" name="visitDate" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="followUpDate" class="form-label">Follow-up Date</label>
+                                <input type="date" class="form-control" id="followUpDate" name="followUpDate">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="symptoms" class="form-label">Symptoms</label>
+                                <textarea class="form-control" id="symptoms" name="symptoms" rows="3" placeholder="Patient symptoms"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label for="diagnosis" class="form-label">Diagnosis *</label>
+                                <textarea class="form-control" id="diagnosis" name="diagnosis" rows="3" required placeholder="Medical diagnosis"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="prescriptions" class="form-label">Prescriptions</label>
+                                <textarea class="form-control" id="prescriptions" name="prescriptions" rows="4" placeholder="Medications and instructions"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('medical_records') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Add Medical Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

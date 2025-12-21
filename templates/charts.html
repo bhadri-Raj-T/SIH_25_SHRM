@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Data Visualizations</h2>
+<canvas id="genderChart" width="400" height="200"></canvas>
+<canvas id="sectorChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+var genderData = {
+    labels: [{% for g in genders %}"{{ g['gender'] }}",{% endfor %}],
+    datasets: [{
+        label: 'Migrant Workers by Gender',
+        data: [{% for g in genders %}{{ g['count'] }},{% endfor %}],
+        backgroundColor: ['#36a2eb','#ff6384','#ffcd56']
+    }]
+};
+new Chart(document.getElementById('genderChart'), { type: 'pie', data: genderData });
+
+var sectorData = {
+    labels: [{% for s in sectors %}"{{ s['sector'] }}",{% endfor %}],
+    datasets: [{
+        label: 'Migrant Workers by Sector',
+        data: [{% for s in sectors %}{{ s['count'] }},{% endfor %}],
+        backgroundColor: ['#4bc0c0','#9966ff','#ff9f40','#ff6384','#36a2eb']
+    }]
+};
+new Chart(document.getElementById('sectorChart'), { type: 'bar', data: sectorData });
+</script>
+{% endblock %}

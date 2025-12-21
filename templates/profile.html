@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title mb-0">My Profile</h4>
+            </div>
+            <div class="card-body">
+                {% if session.user_role == 'doctor' and user_data %}
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-user-md fa-5x text-primary"></i>
+                        </div>
+                        <h4>Dr. {{ user_data.firstName }} {{ user_data.lastName }}</h4>
+                        <p class="text-muted">{{ user_data.specialization }}</p>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Email:</strong><br>{{ user_data.email }}</p>
+                                <p><strong>License Number:</strong><br>{{ user_data.licenseNumber }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Hospital:</strong><br>{{ user_data.hospitalName }}</p>
+                                <p><strong>Member Since:</strong><br>{{ user_data.createdDate[:10] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% elif session.user_role == 'migrant' and user_data %}
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-user fa-5x text-info"></i>
+                        </div>
+                        <h4>{{ user_data.firstName }} {{ user_data.lastName }}</h4>
+                        <p class="text-muted">Migrant Worker</p>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Aadhaar Number:</strong><br>{{ user_data.aadhaarNumber }}</p>
+                                <p><strong>Date of Birth:</strong><br>{{ user_data.dateOfBirth }}</p>
+                                <p><strong>Gender:</strong><br>{{ user_data.gender }}</p>
+                                <p><strong>Phone:</strong><br>{{ user_data.phone }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Email:</strong><br>{{ user_data.email or 'Not provided' }}</p>
+                                <p><strong>Sector:</strong><br>{{ user_data.sector or 'Not specified' }}</p>
+                                <p><strong>Employer:</strong><br>{{ user_data.employerName or 'Not specified' }}</p>
+                                <p><strong>Work Location:</strong><br>{{ user_data.workLocation or 'Not specified' }}</p>
+                            </div>
+                        </div>
+                        {% if user_data.address %}
+                        <div class="row">
+                            <div class="col-12">
+                                <p><strong>Address:</strong><br>{{ user_data.address }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% elif session.user_role == 'admin' %}
+                <div class="text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-user-shield fa-5x text-primary"></i>
+                    </div>
+                    <h3>Administrator Account</h3>
+                    <p class="text-muted">System Administrator</p>
+                    <p>You have full access to manage the Digital Health Record System.</p>
+                </div>
+
+                {% else %}
+                <div class="text-center">
+                    <p class="text-muted">Profile information not available.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
